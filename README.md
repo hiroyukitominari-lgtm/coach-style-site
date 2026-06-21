@@ -59,6 +59,23 @@ Vercelで404になる場合は、Project SettingsのBuild & Development Settings
 - Output Directory: `public`
 - Build Command: `npm run build`
 
+## GitHubアップロードで重いと言われる場合
+
+画像はWeb用に軽量化済みです。アップロード対象はこのプロジェクトフォルダ一式で問題ありません。
+
+特に重要な公開ファイルは以下です。
+
+```text
+public/index.html
+public/styles.css
+public/script.js
+public/assets/
+vercel.json
+package.json
+```
+
+古い `dist/` や未使用の大きな画像は削除済みです。
+
 ## 環境変数
 
 現在、このサイトに必須の環境変数はありません。
