@@ -738,61 +738,9 @@ h3 {
   justify-content: space-between;
 }
 
-.channel-icon {
-  align-items: center;
-  display: inline-flex;
-  flex: 0 0 auto;
-  height: 64px;
-  justify-content: center;
-  overflow: hidden;
-  width: 64px;
-}
-
-.channel-icon-site {
-  background: var(--canvas);
-  padding: 8px;
-  width: 112px;
-}
-
-.channel-icon-site img {
-  height: 100%;
-  object-fit: contain;
-  width: 100%;
-}
-
-.channel-icon-line {
-  background: #06c755;
-  border-radius: 18px;
-  color: #fff;
-  font-size: 14px;
-  font-weight: 700;
-}
-
-.channel-icon-note {
-  background: var(--ink);
-  color: var(--canvas);
-  font-size: 18px;
-  font-weight: 600;
-}
-
-.channel-icon-youtube {
-  background: #ff0033;
-  border-radius: 18px;
-  color: #fff;
-}
-
-.channel-icon-youtube span {
-  font-size: 25px;
-  margin-left: 3px;
-}
-
 .channel-link-dark .channel-index,
 .channel-link-dark .channel-description {
   color: var(--stone);
-}
-
-.channel-link-dark .channel-icon-line {
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.2);
 }
 
 .channel-name {
