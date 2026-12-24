@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const root = dirname(dirname(fileURLToPath(import.meta.url)));
+const root = join(dirname(dirname(fileURLToPath(import.meta.url))), "dist");
 const html = readFileSync(join(root, "index.html"), "utf8");
 const localRefs = [...html.matchAll(/(?:src|href)="([^"#][^"]*)"/g)]
   .map((match) => match[1])
