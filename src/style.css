@@ -212,3 +212,4 @@ h2 small{margin-left:12px;font-size:11px;letter-spacing:0}
 .manabu{display:block}
 .manabu:hover{transform:translateY(-3px)}
 @media(min-width:1001px) and (max-width:1180px){nav{gap:1.8vw;font-size:12px}}
+.post p{white-space:pre-line;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:10;-webkit-box-orient:vertical;overflow:hidden}

@@ -1,0 +1,26 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {latest} from './shorts.mjs'
+import {spawnSync} from 'node:child_process'
+import {mkdtempSync,mkdirSync,writeFileSync,readFileSync} from 'node:fs'
+import {tmpdir} from 'node:os'
+import {join} from 'node:path'
+const entry=(id,day,type='shorts',author='UCishIBk04Y9wB20MVcLmuVA')=>
+  `<entry><yt:videoId>${id}</yt:videoId><yt:channelId>${author}</yt:channelId><title>A &amp; B</title><link href="https://www.youtube.com/${type}/${id}"/><published>2026-12-${day}T10:00:00Z</published></entry>`
+test('only two most recent official Shorts',()=>{
+  const xml=entry('aaaaaaaaaaa',10)+entry('bbbbbbbbbbb',12)+entry('ccccccccccc',11)+entry('ddddddddddd',13,'watch')+entry('eeeeeeeeeee',14,'shorts','other')
+  assert.deepEqual(latest(xml),[['bbbbbbbbbbb','A & B'],['ccccccccccc','A & B']])
+  assert.throws(()=>latest(''))
+})
+test('official X updates only move forward, and keep clips offline',()=>{
+  const cwd=mkdtempSync(join(tmpdir(),'cs-social-'))
+  mkdirSync(join(cwd,'src'))
+  const file=join(cwd,'src/social.json')
+  writeFileSync(file,JSON.stringify({post:{id:'1000000000000000000',text:'old'},shorts:[]}))
+  writeFileSync(join(cwd,'offline.mjs'),'globalThis.fetch=async()=>{throw Error("offline")}')
+  const run=(account,id)=>spawnSync(process.execPath,['--import','./offline.mjs',join(process.cwd(),'scripts/sync.mjs'),'https://x.com/'+account+'/status/'+id,'updated'],{cwd}).status
+  assert.notEqual(run('other','3000000000000000000'),0)
+  assert.equal(run('coachstyle_jp','2000000000000000000'),0)
+  assert.equal(run('coachstyle_jp','1000000000000000000'),0)
+  assert.deepEqual(JSON.parse(readFileSync(file)),{post:{id:'2000000000000000000',text:'updated'},shorts:[]})
+})

@@ -5,7 +5,9 @@ const mosh='https://mosh.jp/services/367952?openExternalBrowser=1'
 const yt='https://www.youtube.com/@coachstyle_jp'
 const x='https://x.com/coachstyle_jp'
 const nav=[['Programs','オンライン勉強会'],['Voices','参加者の声'],['Flow','体験・入会'],['Channels','SNS']]
-const shorts=[['N800n5eCyvI','GKはいつ距離を詰める？'],['-NXesiQ7e84','ゴールライン際からどこへ折り返す？']]
+import social from '../social.json'
+const {shorts,post}=social
+const posted=new Date(Number(BigInt(post.id)>>22n)+1288834974657).toLocaleDateString('ja-JP',{dateStyle:'long',timeZone:'Asia/Tokyo'})
 const voices=[
  ['tanaka','田中 大智','ジュニア年代指導者','他チームの指導者と話すことで、自分の練習メニューを見直すきっかけになりました。翌週のトレーニングからすぐ試せる学びがあります。'],
  ['kobatake','小畠 俊介','女子フットサル指導者','指導で悩んだときに相談できる場所があるのは心強いです。選手への声かけやチームづくりを、前より具体的に考えられるようになりました。']
@@ -93,10 +95,9 @@ const steps=[['プレーを観る','同じ失点シーンでも、ボールに�
 <div class="clips">{shorts.map(([id,title])=><a href={"https://www.youtube.com/shorts/"+id} target="_blank" rel="noopener"><div><img loading="lazy" referrerpolicy="no-referrer" src={'https://i.ytimg.com/vi/'+id+'/frame0.jpg'} alt={title}/><span>▶</span></div>{title}</a>)}</div>
 <a class="btn" href={yt+'?sub_confirmation=1'} target="_blank" rel="noopener">チャンネル登録<i></i></a></article>
 <article><h4>𝕏　@coachstyle_jp</h4>
-<a class="post" href="https://x.com/Hiroyuki_FGDR/status/2135699470818087394" target="_blank" rel="noopener">
-<strong>冨成 弘之</strong> <small>@Hiroyuki_FGDR · 2026年12月23日</small>
-<p>同じ失点を観ても、ボールに寄せた選手を見る人と、逆サイドの立ち位置を見る人がいる。</p>
-<p>そこで「どの瞬間を見た？」と聞くと、話が一段深くなる。指導者同士で映像を見ながら話す面白さは、こういうところにもあります。<span>@coachstyle_jp</span></p>
+<a class="post" href={x+'/status/'+post.id} target="_blank" rel="noopener">
+<strong>COACH STYLE</strong> <small>@coachstyle_jp · {posted}</small>
+<p>{post.text}</p>
 <span>元の投稿を見る ↗</span></a>
 <a class="btn" href={x} target="_blank" rel="noopener">公式Xをフォロー<i></i></a></article>
 </div>
@@ -131,5 +132,27 @@ document.querySelectorAll('.slider button').forEach((button,i)=>button.onclick=(
 let x
 $('.hero').addEventListener('touchstart',e=>x=e.touches[0].clientX,{passive:true})
 $('.hero').addEventListener('touchend',e=>{const dx=x-e.changedTouches[0].clientX;if(Math.abs(dx)>65)slide(dx>0?1:-1)})
+async function updateShorts(){
+ if(location.protocol==='file:'||document.hidden)return
+ try{
+   const result=await fetch('/api/shorts')
+   if(!result.ok)return
+   const clips=await result.json()
+   const cards=Array.from(document.querySelectorAll('.clips a'))
+   const next=clips.slice(0,2).map(([id,title])=>{
+     if(!/^[a-zA-Z0-9_-]{11}$/.test(id)||typeof title!=='string')throw Error()
+     const link=cards[0].cloneNode(true)
+     link.href='https://www.youtube.com/shorts/'+id
+     const img=link.querySelector('img')
+     img.src='https://i.ytimg.com/vi/'+id+'/frame0.jpg'
+     img.alt=title
+     link.replaceChildren(link.querySelector('div'),title)
+     return link
+   })
+   if(next.length && next.some((a,i)=>a.href!==cards[i]?.href||a.textContent!==cards[i]?.textContent))$('.clips').replaceChildren(...next)
+ }catch{/* Keep the last verified channel snapshot. */}
+}
+updateShorts()
+setInterval(updateShorts,900000)
 </script>
 </body></html>
