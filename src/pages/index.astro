@@ -1,17 +1,16 @@
 ---
 import '../style.css'
 const line='https://lin.ee/W97OH5FE'
-const nav=[['About','私たちについて'],['Programs','活動内容'],['Voices','参加者の声'],['Flow','参加方法'],['Channels','公式メディア']]
-const programs=[
- ['Learn','指導メソッドを学ぶ','オンライン勉強会や専門講師の講義で、練習の組み立て方、選手への声かけ、試合分析を学びます。','zoom-study','オンライン勉強会の様子'],
- ['Connect','指導者同士でつながる','地域やカテゴリーを越えて、指導の悩みを相談。オフ会や音声コンテンツでも仲間の実践に触れられます。','training-talk','選手たちと話す四道 学'],
- ['Grow','自分の指導を育てる','学んだことを現場で試し、実践レポートを共有。仲間のフィードバックを次の練習に生かします。','training-action','練習中の選手に声をかける四道 学']
-]
+const mosh='https://mosh.jp/services/367952?openExternalBrowser=1'
+const yt='https://www.youtube.com/@coachstyle_jp'
+const x='https://x.com/coachstyle_jp'
+const nav=[['Programs','オンライン勉強会'],['Voices','参加者の声'],['Flow','体験・入会'],['Channels','SNS']]
+const shorts=[['N800n5eCyvI','GKはいつ距離を詰める？'],['-NXesiQ7e84','ゴールライン際からどこへ折り返す？']]
 const voices=[
  ['tanaka','田中 大智','ジュニア年代指導者','他チームの指導者と話すことで、自分の練習メニューを見直すきっかけになりました。翌週のトレーニングからすぐ試せる学びがあります。'],
  ['kobatake','小畠 俊介','女子フットサル指導者','指導で悩んだときに相談できる場所があるのは心強いです。選手への声かけやチームづくりを、前より具体的に考えられるようになりました。']
 ]
-const steps=[['無料相談','公式LINEから、今の指導環境や学びたいテーマをお聞かせください。'],['コミュニティ参加','興味のある勉強会や指導者同士の交流に参加します。'],['現場で実践','練習や試合で試したことを振り返り、次の指導につなげます。']]
+const steps=[['プレーを観る','同じ失点シーンでも、ボールに寄せた選手と逆サイドの選手、あなたはどちらに注目しますか？'],['指導者同士で話す','「どの瞬間を見た？」「なぜそこで寄せる？」。年代や競技が異なるコーチと判断の理由を聞き合います。'],['練習に持ち帰る','選手への問いかけや練習のルールを一つ決めて、次の練習で試します。実践後の悩みも仲間に相談できます。']]
 ---
 <!doctype html>
 <html lang="ja">
@@ -20,7 +19,7 @@ const steps=[['無料相談','公式LINEから、今の指導環境や学びた�
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>COACH STYLE | サッカー・フットサル指導者のオンラインコミュニティ</title>
-<meta name="description" content="指導に、スタイルを。サッカー・フットサルの指導者がオンライン勉強会や実践の共有を通じて、練習設計や選手への声かけを学び合うコミュニティです。"/>
+<meta name="description" content="指導に、スタイルを。サッカー・フットサルの指導者がオンライン勉強会で映像を見ながら、戦術や練習設計、声かけを学び合うコミュニティ。無料体験と月額入会はこちら。"/>
 <meta property="og:title" content="COACH STYLE | 指導に、スタイルを。"/>
 <meta property="og:image" content="https://coach-style-site.vercel.app/assets/coach-style-training-action.webp"/>
 <meta name="theme-color" content="#090909"/>
@@ -30,8 +29,8 @@ const steps=[['無料相談','公式LINEから、今の指導環境や学びた�
 <body id="top">
 <header>
 <a class="logo" href="#top"><img src="./icon.png" alt="" width="44" height="44"/>COACH STYLE</a>
-<nav id="nav">{nav.map(([id,jp])=><a href={'#'+id.toLowerCase()}>{id}<small>{jp}</small></a>)}</nav>
-<a class="btn" href="#contact">無料相談はこちら<i></i></a>
+<nav id="nav">{nav.map(([id,jp])=><a href={'#'+id.toLowerCase()}>{jp}<small>{id}</small></a>)}</nav>
+<a class="btn" href="#flow">体験・入会<i></i></a>
 <button id="menu" aria-expanded="false" aria-controls="nav" aria-label="メニュー"><span></span></button>
 </header>
 <main>
@@ -44,25 +43,23 @@ const steps=[['無料相談','公式LINEから、今の指導環境や学びた�
 <div class="label">SOCCER &amp; FUTSAL COACH COMMUNITY</div>
 <h1>COACH <em>STYLE</em></h1>
 <p class="tag">指導に、スタイルを<span>。</span></p>
-<p class="summary">サッカー・フットサル指導者のための<br/>オンラインコミュニティ</p>
-<div class="actions"><a class="btn" href="#programs">活動内容を見る<i></i></a><button class="movie"><b></b>紹介動画を見る</button></div>
+<p class="summary">サッカー・フットサルの指導者コミュニティ。<br/>オンライン勉強会で、仲間とプレーを読み解く。</p>
+<div class="actions"><a class="btn" href="#contact">勉強会を無料体験<i></i></a><button class="movie"><b></b>勉強会の動画を見る</button></div>
 </div>
 <div class="bottom">
-<a href="#about" class="scroll">SCROLL DOWN</a>
+<a href="#programs" class="scroll">SCROLL DOWN</a>
 <div class="slider"><span aria-live="polite">01</span><div class="track"></div>03<button aria-label="前のビジュアル"><i></i></button><button aria-label="次のビジュアル"><i></i></button></div>
 </div>
 </section>
-<section class="pad about light" id="about">
-<figure><img loading="lazy" src="./assets/coach-style-training-talk.webp" alt="ボールを囲んで選手と話す四道 学"/><figcaption>OFFICIAL CHARACTER　/　四道 学</figcaption></figure>
-<div><h2>About</h2><h3>ひとりで悩む指導から、<br/>学び合う指導へ。</h3>
-<p>「選手にどう声をかけよう」「次の練習はどう組み立てよう」。COACH STYLEは、そんな日々の問いを仲間と考えるオンラインコミュニティです。</p>
-<p>年代やカテゴリーを越えて、練習の工夫やチームづくりの経験を共有します。仲間の視点をヒントに、自分の言葉で選手と向き合える指導を目指します。</p></div>
-</section>
-<section class="pad" id="programs">
-<h2>Programs<small>活動内容</small></h2>
-<div class="grid">{programs.map(([name,title,desc,photo,alt],i)=><article>
-<img loading="lazy" src={'./assets/coach-style-'+photo+'.webp'} alt={alt}/>
-<div class="label">0{i+1}　/　{name}</div><h3>{title}</h3><p>{desc}</p></article>)}</div>
+<section class="pad light" id="programs">
+<h2>Online Study<small>オンライン勉強会</small></h2>
+<div class="about" id="about">
+<figure><img loading="lazy" src="./assets/trial.webp" alt="オンライン勉強会に参加する四道 学。無料体験参加OK"/></figure>
+<div><h3>同じプレーを見て、<br/>ほかのコーチは何を考える？</h3>
+<p>COACH STYLEは、サッカーとフットサルの指導者が集まるオンラインコミュニティです。活動の中心は、Zoomで開くオンライン勉強会。試合映像や戦術ボードを見ながら、指導の悩みを一緒に考えます。</p>
+<a class="btn" href="#flow">体験・入会方法を見る<i></i></a></div>
+</div>
+<div class="grid process">{steps.map(([title,desc],i)=><article><div class="label">Step 0{i+1}</div><h3>{title}</h3><p>{desc}</p></article>)}</div>
 <details><summary>オンライン勉強会の資料を見る</summary>
 <div class="pair">{[1,2].map(i=><a href={'./assets/coach-style-study-'+i+'.webp'} target="_blank" rel="noopener"><img loading="lazy" src={'./assets/coach-style-study-'+i+'.webp'} alt={i===1?'数的不均衡の指導法':'2対1・3対2における攻守のキーファクター'}/></a>)}</div></details>
 </section>
@@ -71,16 +68,39 @@ const steps=[['無料相談','公式LINEから、今の指導環境や学びた�
 <div class="pair">{voices.map(([file,name,role,quote])=><blockquote><p>{quote}</p><div><img loading="lazy" width="64" height="64" src={'./assets/'+file+'-portrait.jpg'} alt=""/><div><small>{role}</small>{name}</div></div></blockquote>)}</div>
 </section>
 <section class="pad" id="flow">
-<h2>Flow<small>参加方法</small></h2>
-<div class="grid">{steps.map(([title,desc],i)=><article><div class="label">Step 0{i+1}</div><h3>{title}</h3><p>{desc}</p></article>)}</div>
+<h2>Join Us<small>体験・入会方法</small></h2>
+<div class="pair choices">
+<article><div class="label">Trial</div><h3>まずは勉強会を無料体験</h3>
+<p>公式LINEを友だち追加し、「勉強会の体験希望」と送ってください。次回の日程と参加方法をご案内します。</p>
+<a class="btn" href="#contact">公式LINEで体験を相談<i></i></a></article>
+<article><div class="label">Membership</div><h3>月額メンバーに入会</h3>
+<p>オンライン勉強会に加え、アーカイブ動画の視聴やDiscordでの交流も。MOSHでプランを選んで決済後、会員限定コミュニティへの参加方法をご案内します。</p>
+<a class="btn" href={mosh}>料金を確認して入会する<i></i></a></article>
+</div>
 </section>
 <section id="contact" class="pad">
-<div><h2>Contact</h2><h3>まずは公式LINEで無料相談。</h3><p>無料勉強会やイベントのお知らせもお届けします。</p>
-<a class="btn" href={line}>LINEで友だち追加<i></i></a></div>
-<img loading="lazy" src="./assets/coach-style-line-qr.jpg" alt="公式LINEの友だち追加用QRコード" width="150" height="150"/>
+<div><h2>LINE<small>COACH STYLE 公式LINE</small></h2>
+<h3>次の勉強会で会いましょう！</h3>
+<p>無料体験をご希望の方は、友だち追加後に<br/><strong>「勉強会の体験希望」</strong>と送ってください。<br/>勉強会やイベントの最新情報もお届けします。</p>
+<a class="btn" href={line}>公式LINEを友だち追加<i></i></a></div>
+<a class="manabu" href={line} aria-label="公式LINEを友だち追加"><img loading="lazy" src="./assets/coach-style-register.webp" alt="四道 学からのメッセージ「登録してね！」"/><img class="qr" loading="lazy" src="./assets/coach-style-line-qr.jpg" alt="公式LINEの友だち追加用QRコード" width="150" height="150"/></a>
 </section>
-<section id="channels" class="pad"><h2>Channels<small>公式メディア</small></h2>
-{[[line,'公式LINE','無料相談・イベント情報'],['https://note.com/coach_style','note','指導コラム'],['https://www.youtube.com/@coachstyle_jp','YouTube','動画で学ぶ']].map(([href,title,desc])=><a href={href} target="_blank" rel="noopener">{title}<small>{desc}</small><i></i></a>)}
+<section id="channels" class="pad">
+<h2>Follow Us<small>公式SNS</small></h2>
+<h3>練習のヒントを、SNSでも。</h3>
+<div class="pair social">
+<article><h4><span class="yt"></span>YouTube Shorts</h4>
+<div class="clips">{shorts.map(([id,title])=><a href={"https://www.youtube.com/shorts/"+id} target="_blank" rel="noopener"><div><img loading="lazy" referrerpolicy="no-referrer" src={'https://i.ytimg.com/vi/'+id+'/frame0.jpg'} alt={title}/><span>▶</span></div>{title}</a>)}</div>
+<a class="btn" href={yt+'?sub_confirmation=1'} target="_blank" rel="noopener">チャンネル登録<i></i></a></article>
+<article><h4>𝕏　@coachstyle_jp</h4>
+<a class="post" href="https://x.com/Hiroyuki_FGDR/status/2135699470818087394" target="_blank" rel="noopener">
+<strong>冨成 弘之</strong> <small>@Hiroyuki_FGDR · 2026年12月23日</small>
+<p>同じ失点を観ても、ボールに寄せた選手を見る人と、逆サイドの立ち位置を見る人がいる。</p>
+<p>そこで「どの瞬間を見た？」と聞くと、話が一段深くなる。指導者同士で映像を見ながら話す面白さは、こういうところにもあります。<span>@coachstyle_jp</span></p>
+<span>元の投稿を見る ↗</span></a>
+<a class="btn" href={x} target="_blank" rel="noopener">公式Xをフォロー<i></i></a></article>
+</div>
+<a class="note" href="https://note.com/coach_style" target="_blank" rel="noopener">note <small>指導コラムを読む</small><i></i></a>
 </section>
 </main>
 <footer><a class="logo" href="#top"><img src="./icon.png" alt="" width="40" height="40"/>COACH STYLE</a><small>© 2026 COACH STYLE</small><a href="#top" aria-label="トップへ"><i></i></a></footer>

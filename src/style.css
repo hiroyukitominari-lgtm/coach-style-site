@@ -5,14 +5,14 @@ a,button{color:inherit;text-decoration:none;cursor:pointer;transition:.2s}
 button{background:none;padding:0;border:none;font:inherit}
 img,video{display:block;max-width:100%}
 h1,h2,h3,p,figure,blockquote{margin:0}
-header,footer,.logo,nav,.btn,.actions,.movie,.bottom,.slider,.scroll,.label,h2,#channels a,#contact,blockquote>div{display:flex;align-items:center}
+header,footer,.logo,nav,.btn,.actions,.movie,.bottom,.slider,.scroll,.label,h2,.note,#contact,blockquote>div{display:flex;align-items:center}
 header,footer{padding:0 4.6%;justify-content:space-between}
 header{height:var(--bar);background:#090909;position:sticky;top:0;z-index:5;border-bottom:1px solid #ffffff24}
 .logo{gap:10px;font:bold 21px Arial;letter-spacing:.015em;white-space:nowrap;-webkit-text-stroke:.5px}
 .logo img{filter:brightness(0) invert(1)}
 nav{gap:3vw;margin-left:auto;margin-right:3.3vw;font:bold 13px Arial;letter-spacing:.06em;text-transform:uppercase}
 nav small,#menu{display:none}
-nav a:hover,.movie:hover,.scroll:hover,#channels a:hover{color:var(--red)}
+nav a:hover,.movie:hover,.scroll:hover,.note:hover{color:var(--red)}
 .btn{justify-content:center;gap:28px;padding:0 29px;height:56px;background:#df1022;color:white;font-size:14px;font-weight:bold;letter-spacing:.055em;width:max-content;border-radius:3px}
 .btn:hover{background:#ff2535;transform:translateY(-2px)}
 header .btn{height:44px;font-size:13px;padding:0 22px;gap:21px}
@@ -58,13 +58,13 @@ h3{font-size:clamp(20px,1.65vw,29px);line-height:1.55}
 .light p{color:#3a3a3d}
 .about,.pair,.grid{display:grid;gap:3vw;grid-template-columns:repeat(2,minmax(0,1fr))}
 .about{align-items:center;gap:6vw}
-figure img{width:100%;aspect-ratio:1.23;object-fit:cover;object-position:right;box-shadow:-12px 12px var(--red)}
+figure img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:right;box-shadow:-12px 12px var(--red)}
 figcaption{text-align:right;font:bold 11px Arial;letter-spacing:.13em;margin-top:24px}
 .about h3,#contact h3{font-size:clamp(25px,2.4vw,44px)}
 .grid{grid-template-columns:repeat(3,1fr)}
 article img{width:100%;aspect-ratio:16/9;object-fit:cover;margin-bottom:30px}
 article .label{margin:0 0 15px;color:#ff4653}
-details,#channels a{border-block:1px solid #444;padding:25px 0}
+details,.note{border-block:1px solid #444;padding:25px 0}
 details{margin-top:50px}
 summary{cursor:pointer;list-style:none;font-weight:bold}
 summary::-webkit-details-marker{display:none}
@@ -80,8 +80,8 @@ blockquote img{border-radius:50%;object-fit:cover}
 #contact h2:before,#contact .btn{background:white}
 #contact p{color:white}
 #contact .btn{color:#111;margin-top:26px}
-#contact img{border:8px solid white;margin-right:10%}
-#channels a{font-size:24px;font-weight:bold;gap:24px;border-top:0}
+#contact .qr{border:8px solid white;margin-right:10%}
+.note{font-size:24px;font-weight:bold;gap:24px;border-top:0}
 #channels small{font-size:13px;color:#ccc}
 #channels i{margin-left:auto}
 footer{padding-block:32px;border-top:1px solid #333}
@@ -132,7 +132,7 @@ h1{font-size:clamp(86px,min(23vw,12.8svh),124px);margin:.14em 0 .18em .06em}
 .slider button:first-of-type{margin-left:4px}
 .track{width:50px}
 .about,.grid,.pair{grid-template-columns:1fr;gap:36px}
-.about figure{order:2}
+.about figure{order:0}
 h2{font-size:47px;margin-bottom:30px}
 h2 small{font-size:12px;margin-left:15px}
 article .label{font-size:12px}
@@ -140,8 +140,8 @@ summary{font-size:14px}
 blockquote{padding:32px 24px}
 #contact{padding-block:60px}
 #contact h3{font-size:21px}
-#contact img{display:none}
-#channels a{font-size:20px;gap:12px}
+#contact .qr{display:none}
+.note{font-size:20px;gap:12px}
 #channels small{font-size:11px}
 footer small{font-size:9px}
 }
@@ -157,3 +157,58 @@ header .btn{font-size:10px;gap:6px;margin-right:6px;padding:0 8px}
 .actions .btn{padding:0 12px}
 .tag{font-size:22px}
 }
+#programs{background:#fff}
+.about .btn{margin-top:23px}
+.process{margin-top:65px}
+.process .label{color:#ba1020}
+details{border-color:#bbb}
+.choices article,.social article{display:flex;flex-direction:column;padding:clamp(20px,3vw,54px);background:#19191b;border-top:4px solid var(--red)}
+.choices p,.clips,.post{margin-bottom:28px}
+.choices .btn,.social .btn{margin-top:auto}
+.choices article:first-child .btn{background:#fff;color:#111}
+#contact{overflow:hidden;background:linear-gradient(112deg,#b30b1a,#ec1022 65%,#ba001a)}
+#contact .btn{background:#007c43;color:white}
+#contact .btn:hover{background:#006538}
+#contact strong{font-size:1.16em}
+.manabu{width:48%;position:relative;border-radius:8px;background:white;padding:12px 0 0;box-shadow:10px 10px #0003;overflow:hidden}
+#contact .qr{position:absolute;left:7%;bottom:6%;width:23%;height:auto;margin:0;border:none}
+.social{margin:32px 0}
+.social h4{display:flex;align-items:center;gap:12px;font-size:clamp(19px,2vw,32px);margin:0 0 25px}
+.yt{display:grid;place-items:center;background:red;width:38px;height:26px;border-radius:7px}
+.yt:after{content:"▶";font-size:13px}
+.social article+article{border-color:#ccc}
+.clips{display:grid;grid-template-columns:1fr 1fr;gap:16px;font-size:14px;font-weight:bold;line-height:1.6}
+.clips a:hover,.post:hover{color:#ff6370}
+.clips div{position:relative;margin-bottom:10px;overflow:hidden}
+.clips img{width:100%;aspect-ratio:9/16;object-fit:cover;transition:transform .3s}
+.clips a:hover img{filter:brightness(1.16)}
+.clips span{position:absolute;bottom:5px;left:5px;display:grid;place-items:center;border-radius:50%;background:#000c;width:38px;height:38px}
+.post{display:block;border:1px solid #555;border-radius:16px;padding:22px;background:#080809}
+.post small{display:block;color:#aaa;margin-top:5px}
+.post p{line-height:1.65;color:white;font-size:15px}
+.post span{color:#58bcff;font-size:14px}
+.post>span{display:block;margin-top:14px}
+.social article+article .btn{background:white;color:#111}
+@media(max-width:1000px){
+.about{grid-template-columns:1fr}
+.about figure{max-width:680px}
+#contact{flex-direction:column;align-items:flex-start;gap:30px}
+.manabu{width:100%;max-width:560px}
+#contact .qr{display:block}
+}
+@media(max-width:740px){
+#programs h2{font-size:clamp(32px,9vw,47px)}
+h2 small{margin-left:12px;font-size:11px;letter-spacing:0}
+.summary{font-size:clamp(11px,3.13vw,14px);letter-spacing:0}
+.actions{gap:3vw}
+.actions .btn,.movie{font-size:clamp(10px,2.85vw,13px);letter-spacing:0;gap:6px;white-space:nowrap}
+.actions .btn{padding:0 3vw}
+.choices .btn,.social .btn{font-size:13px;gap:16px;padding:0 16px;width:100%}
+.post{padding:14px}
+.clips{gap:10px;font-size:12px}
+#contact p{font-size:13px}
+}
+.clips{max-width:450px}
+.manabu{display:block}
+.manabu:hover{transform:translateY(-3px)}
+@media(min-width:1001px) and (max-width:1180px){nav{gap:1.8vw;font-size:12px}}
