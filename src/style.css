@@ -202,18 +202,18 @@ h2 small{margin-left:12px;font-size:11px;letter-spacing:0}
 .clips{max-width:450px}
 @media(min-width:1001px) and (max-width:1180px){nav{gap:1.8vw;font-size:12px}}
 .post p{white-space:pre-line;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:10;-webkit-box-orient:vertical;overflow:hidden}
-.line-banner,.manabu{display:block;background:white;overflow:hidden;box-shadow:0 8px 24px #49000a35}
-.line-banner{width:min(365px,100%);margin-top:24px;border-radius:16px}
-.line-banner img,.guide{width:100%;height:auto}
-.manabu{position:relative;width:49%;border-radius:12px;flex:none}
-.guide{width:96%;margin-top:13%}
-.manabu .qr{position:absolute;top:4%;right:1.5%;width:22%;height:auto}
-.manabu:hover,.line-banner:hover{transform:translateY(-3px)}
+.manabu{
+  display:grid;grid-template-columns:3% 1fr 2% max(79px,23%) 3%;align-items:center;
+  width:51%;flex:none;padding-top:clamp(8px,1vw,18px);
+  background:white;overflow:hidden;border-radius:12px;box-shadow:0 8px 24px #49000a35
+}
+.manabu img{width:100%;min-width:0;height:auto}
+.line-banner{grid-column:2}
+.manabu .qr{grid-column:4}
+.guide{grid-column:1/-1}
+.manabu:hover{transform:translateY(-3px)}
 @media(max-width:1000px){
-#contact{display:grid;grid-template-columns:1fr;gap:22px;justify-items:center;text-align:center}
-#contact>div{display:contents}
-#contact h2{margin:0}
-#contact p{margin:0}
+#contact{align-items:center;text-align:center;gap:24px}
+#contact h2{justify-content:center;margin-bottom:22px}
 .manabu{width:min(100%,540px)}
-.line-banner{order:3;margin:0}
 }
