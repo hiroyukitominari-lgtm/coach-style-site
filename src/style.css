@@ -77,10 +77,8 @@ blockquote>div{gap:18px;margin-top:auto;padding-top:24px;font-weight:bold}
 blockquote small{display:block;color:#555;margin-bottom:5px}
 blockquote img{border-radius:50%;object-fit:cover}
 #contact{background:#cc1020;justify-content:space-between;padding-block:6vw}
-#contact h2:before,#contact .btn{background:white}
+#contact h2:before{background:white}
 #contact p{color:white}
-#contact .btn{color:#111;margin-top:26px}
-#contact .qr{border:8px solid white;margin-right:10%}
 .note{font-size:24px;font-weight:bold;gap:24px;border-top:0}
 #channels small{font-size:13px;color:#ccc}
 #channels i{margin-left:auto}
@@ -140,7 +138,6 @@ summary{font-size:14px}
 blockquote{padding:32px 24px}
 #contact{padding-block:60px}
 #contact h3{font-size:21px}
-#contact .qr{display:none}
 .note{font-size:20px;gap:12px}
 #channels small{font-size:11px}
 footer small{font-size:9px}
@@ -167,11 +164,7 @@ details{border-color:#bbb}
 .choices .btn,.social .btn{margin-top:auto}
 .choices article:first-child .btn{background:#fff;color:#111}
 #contact{overflow:hidden;background:linear-gradient(112deg,#b30b1a,#ec1022 65%,#ba001a)}
-#contact .btn{background:#007c43;color:white}
-#contact .btn:hover{background:#006538}
 #contact strong{font-size:1.16em}
-.manabu{width:48%;position:relative;border-radius:8px;background:white;padding:12px 0 0;box-shadow:10px 10px #0003;overflow:hidden}
-#contact .qr{position:absolute;left:7%;bottom:6%;width:23%;height:auto;margin:0;border:none}
 .social{margin:32px 0}
 .social h4{display:flex;align-items:center;gap:12px;font-size:clamp(19px,2vw,32px);margin:0 0 25px}
 .yt{display:grid;place-items:center;background:red;width:38px;height:26px;border-radius:7px}
@@ -193,8 +186,6 @@ details{border-color:#bbb}
 .about{grid-template-columns:1fr}
 .about figure{max-width:680px}
 #contact{flex-direction:column;align-items:flex-start;gap:30px}
-.manabu{width:100%;max-width:560px}
-#contact .qr{display:block}
 }
 @media(max-width:740px){
 #programs h2{font-size:clamp(32px,9vw,47px)}
@@ -209,7 +200,20 @@ h2 small{margin-left:12px;font-size:11px;letter-spacing:0}
 #contact p{font-size:13px}
 }
 .clips{max-width:450px}
-.manabu{display:block}
-.manabu:hover{transform:translateY(-3px)}
 @media(min-width:1001px) and (max-width:1180px){nav{gap:1.8vw;font-size:12px}}
 .post p{white-space:pre-line;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:10;-webkit-box-orient:vertical;overflow:hidden}
+.line-banner,.manabu{display:block;background:white;overflow:hidden;box-shadow:0 8px 24px #49000a35}
+.line-banner{width:min(365px,100%);margin-top:24px;border-radius:16px}
+.line-banner img,.guide{width:100%;height:auto}
+.manabu{position:relative;width:49%;border-radius:12px;flex:none}
+.guide{width:96%;margin-top:13%}
+.manabu .qr{position:absolute;top:4%;right:1.5%;width:22%;height:auto}
+.manabu:hover,.line-banner:hover{transform:translateY(-3px)}
+@media(max-width:1000px){
+#contact{display:grid;grid-template-columns:1fr;gap:22px;justify-items:center;text-align:center}
+#contact>div{display:contents}
+#contact h2{margin:0}
+#contact p{margin:0}
+.manabu{width:min(100%,540px)}
+.line-banner{order:3;margin:0}
+}

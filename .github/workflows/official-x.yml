@@ -1,0 +1,38 @@
+name: Official X
+on:
+  workflow_dispatch:
+  schedule:
+    # Japan 08:10, 12:10, 17:10, 20:10, 23:10
+    - cron: "10 23,3,8,11,14 * * *"
+permissions:
+  contents: write
+concurrency: official-x
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Fetch the public COACH STYLE feed in an isolated container
+        run: |
+          docker run -d --name feed -p 127.0.0.1:1200:1200 --cap-drop ALL --security-opt=no-new-privileges diygod/rsshub@sha256:1c652fe1e261b0c0fd55970a3f374ed6eb7e0b582c386db2d9c680b7ea5067ef
+          trap 'docker stop feed' EXIT
+          curl --retry 10 --retry-connrefused --retry-delay 2 --max-time 8 -fsS http://127.0.0.1:1200/healthz
+          curl -fsS --max-time 75 'http://127.0.0.1:1200/twitter/user/coachstyle_jp?format=json' -o "$RUNNER_TEMP/posts.json" || { docker logs feed 2>&1 | tail -15; exit 1; }
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Select newest original post
+        run: node scripts/official-x.mjs "$RUNNER_TEMP/posts.json"
+      - name: Publish only changed social data
+        run: |
+          if git diff --quiet -- src/social.json; then exit 0; fi
+          npm ci
+          node --test scripts/social.test.mjs
+          npm run build
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add src/social.json
+          git commit -m 'Refresh COACH STYLE official X post' -- src/social.json
+          git push origin HEAD:main
