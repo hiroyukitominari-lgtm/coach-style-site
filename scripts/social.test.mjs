@@ -24,3 +24,17 @@ test('official X updates only move forward, and keep clips offline',()=>{
   assert.equal(run('coachstyle_jp','1000000000000000000'),0)
   assert.deepEqual(JSON.parse(readFileSync(file)),{post:{id:'2000000000000000000',text:'updated'},shorts:[]})
 })
+import {officialX} from './official-x.mjs'
+test('X API rejects foreign authors, reposts and old IDs',async()=>{
+  const id='2136054292708515845'
+  const newer='2136054292708515846'
+  const request=async url=>({ok:true,json:async()=>url.includes('/by/username/')?
+    {data:{username:'coachstyle_jp',id:'123'}}:{data:[
+      {id:'2136054292708515849',author_id:'222'},
+      {id:'2136054292708515848',author_id:'123',referenced_tweets:[{type:'retweeted'}]},
+      {id,author_id:'123'},
+      {id:newer,author_id:'123',text:'verified'}]}})
+  assert.deepEqual(await officialX('test',id,request),['https://x.com/coachstyle_jp/status/'+newer,'verified'])
+  await assert.rejects(officialX('test',newer,request))
+  await assert.rejects(officialX('',id,request))
+})
