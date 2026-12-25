@@ -17,7 +17,7 @@ jobs:
         run: |
           docker run -d --name feed -p 127.0.0.1:1200:1200 --cap-drop ALL --security-opt=no-new-privileges diygod/rsshub@sha256:1c652fe1e261b0c0fd55970a3f374ed6eb7e0b582c386db2d9c680b7ea5067ef
           trap 'docker stop feed' EXIT
-          curl --retry 10 --retry-connrefused --retry-delay 2 --max-time 8 -fsS http://127.0.0.1:1200/healthz
+          curl --retry 10 --retry-all-errors --retry-delay 2 --max-time 8 -fsS http://127.0.0.1:1200/healthz || { docker logs feed 2>&1 | tail -15; exit 1; }
           curl -fsS --max-time 75 'http://127.0.0.1:1200/twitter/user/coachstyle_jp?format=json' -o "$RUNNER_TEMP/posts.json" || { docker logs feed 2>&1 | tail -15; exit 1; }
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
