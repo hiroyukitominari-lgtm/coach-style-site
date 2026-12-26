@@ -1,10 +1,12 @@
 ---
 import '../style.css'
+import '../match.css'
+import Decision from '../Decision.astro'
 const line='https://lin.ee/W97OH5FE'
 const mosh='https://mosh.jp/services/367952?openExternalBrowser=1'
 const yt='https://www.youtube.com/@coachstyle_jp'
 const x='https://x.com/coachstyle_jp'
-const nav=[['Programs','オンライン勉強会'],['Voices','参加者の声'],['Flow','体験・入会'],['Channels','SNS']]
+const nav=[['Play','戦術体験'],['Programs','オンライン勉強会'],['Voices','参加者の声'],['Channels','SNS']]
 import social from '../social.json'
 const {shorts,post}=social
 const posted=new Date(Number(BigInt(post.id)>>22n)+1288834974657).toLocaleDateString('ja-JP',{dateStyle:'long',timeZone:'Asia/Tokyo'})
@@ -23,7 +25,7 @@ const steps=[['プレーを観る','同じ失点シーンでも、ボールに�
 <title>COACH STYLE | サッカー・フットサル指導者のオンラインコミュニティ</title>
 <meta name="description" content="指導に、スタイルを。サッカー・フットサルの指導者がオンライン勉強会で映像を見ながら、戦術や練習設計、声かけを学び合うコミュニティ。無料体験と月額入会はこちら。"/>
 <meta property="og:title" content="COACH STYLE | 指導に、スタイルを。"/>
-<meta property="og:image" content="https://coach-style-site.vercel.app/assets/coach-style-training-action.webp"/>
+<meta property="og:image" content="https://coach-style-site.vercel.app/assets/coach-ignite.webp"/>
 <meta name="theme-color" content="#090909"/>
 <link rel="icon" href="./icon.png"/>
 <link rel="preload" as="font" href="./anton.woff2" type="font/woff2" crossorigin/>
@@ -38,30 +40,31 @@ const steps=[['プレーを観る','同じ失点シーンでも、ボールに�
 <main>
 <section class="hero" aria-label="COACH STYLE">
 <div class="art">
-<img src="./assets/scene0.webp" alt="体育館で選手を指導する四道 学" fetchpriority="high"/>
+<img width="1774" height="887" src="./assets/coach-ignite.webp" alt="体育館で選手を指導する四道 学" fetchpriority="high"/>
 </div>
-<div class="stripes"></div>
+<div class="sparks" aria-hidden="true">{Array.from({length:30},(_,i)=><span style={'left:'+((i*73)%99)+'%;animation-delay:-'+i*.67+'s;animation-duration:'+(4+i%5)+'s'}></span>)}</div>
 <div class="intro">
-<div class="label">SOCCER &amp; FUTSAL COACH COMMUNITY</div>
+<div class="label">SOCCER &amp; FUTSAL　/　COACH COMMUNITY</div>
 <h1>COACH <em>STYLE</em></h1>
 <p class="tag">指導に、スタイルを<span>。</span></p>
-<p class="summary">サッカー・フットサルの指導者コミュニティ。<br/>オンライン勉強会で、仲間とプレーを読み解く。</p>
-<div class="actions"><a class="btn" href="#contact">勉強会を無料体験<i></i></a><button class="movie"><b></b>勉強会の動画を見る</button></div>
+<p class="summary">サッカー・フットサルの指導者コミュニティ。<br/>オンライン勉強会で、一つのプレーを仲間と読み解く。</p>
+<div class="actions"><a class="btn" href="#contact">勉強会を無料体験<i></i></a><a class="demo" href="#play">2対1を体験する<i></i></a></div>
 </div>
 <div class="bottom">
-<a href="#programs" class="scroll">SCROLL DOWN</a>
-<div class="slider"><span aria-live="polite">01</span><div class="track"></div>03<button aria-label="前のビジュアル"><i></i></button><button aria-label="次のビジュアル"><i></i></button></div>
+<a href="#play" class="scroll">SCROLL</a>
+<button class="film" aria-haspopup="dialog"><span class="still"><b></b></span><span>BRAND FILM<small>四道 学　/　00:15</small></span></button>
 </div>
 </section>
+<Decision/>
 <section class="pad light" id="programs">
 <h2>Online Study<small>オンライン勉強会</small></h2>
 <div class="about" id="about">
-<figure><img loading="lazy" src="./assets/trial.webp" alt="オンライン勉強会に参加する四道 学。無料体験参加OK"/></figure>
+<figure><button class="movie" aria-haspopup="dialog"><img loading="lazy" src="./assets/trial.webp" alt="オンライン勉強会に参加する四道 学"/><span><b></b>実際の勉強会を見る</span></button></figure>
 <div><h3>同じプレーを見て、<br/>ほかのコーチは何を考える？</h3>
 <p>COACH STYLEは、サッカーとフットサルの指導者が集まるオンラインコミュニティです。活動の中心は、Zoomで開くオンライン勉強会。試合映像や戦術ボードを見ながら、指導の悩みを一緒に考えます。</p>
 <a class="btn" href="#flow">体験・入会方法を見る<i></i></a></div>
 </div>
-<div class="grid process">{steps.map(([title,desc],i)=><article><div class="label">Step 0{i+1}</div><h3>{title}</h3><p>{desc}</p></article>)}</div>
+<div class="grid process">{steps.map(([title,desc],i)=><article><img loading="lazy" src={'./assets/scene'+[0,2,1][i]+'.webp'} alt=""/><div class="label">Step 0{i+1}</div><h3>{title}</h3><p>{desc}</p></article>)}</div>
 <details><summary>オンライン勉強会の資料を見る</summary>
 <div class="pair">{[1,2].map(i=><a href={'./assets/coach-style-study-'+i+'.webp'} target="_blank" rel="noopener"><img loading="lazy" src={'./assets/coach-style-study-'+i+'.webp'} alt={i===1?'数的不均衡の指導法':'2対1・3対2における攻守のキーファクター'}/></a>)}</div></details>
 </section>
@@ -109,9 +112,10 @@ const steps=[['プレーを観る','同じ失点シーンでも、ボールに�
 </section>
 </main>
 <footer><a class="logo" href="#top"><img src="./icon.png" alt="" width="40" height="40"/>COACH STYLE</a><small>© 2026 COACH STYLE</small><a href="#top" aria-label="トップへ"><i></i></a></footer>
-<dialog aria-label="オンライン勉強会紹介動画"><button aria-label="閉じる">×</button><video controls playsinline preload="none" poster="./assets/coach-style-zoom-study.webp" src="./assets/coach-style-introduction.mp4"></video></dialog>
+<dialog class="brand-reel" aria-label="四道 学 ブランド映像"><button aria-label="閉じる">×</button><video controls playsinline preload="none" src="./assets/brand-film.mp4"></video></dialog>
+<dialog class="meeting" aria-label="オンライン勉強会紹介動画"><button aria-label="閉じる">×</button><video controls playsinline preload="none" poster="./assets/coach-style-zoom-study.webp" src="./assets/coach-style-introduction.mp4"></video></dialog>
 <script is:inline>
-const $=s=>document.querySelector(s), menu=$('#menu'), modal=$('dialog'), player=$('video')
+const $=s=>document.querySelector(s), menu=$('#menu')
 function toggle(open){
  menu.setAttribute('aria-expanded',String(open))
  $('nav').classList.toggle('open',open)
@@ -119,23 +123,12 @@ function toggle(open){
 menu.onclick=()=>toggle(menu.getAttribute('aria-expanded')!=='true')
 document.addEventListener('click',e=>{if(!menu.contains(e.target))toggle(false)})
 document.addEventListener('keydown',e=>{if(e.key==='Escape' && $('nav').classList.contains('open')){toggle(false);menu.focus()}})
-$('.movie').onclick=()=>{modal.showModal();player.play().catch(()=>{})}
-modal.onclick=e=>{if(e.target!==player)modal.close()}
-modal.onclose=()=>player.pause()
-let current=0
-const art=$('.art img')
-function slide(step){
- current=(current+step+3)%3
- art.src='./assets/scene'+current+'.webp'
- art.alt=['体育館で選手を指導する四道 学','選手とハイタッチする四道 学','オンラインで仲間と学ぶ四道 学'][current]
- art.dataset.scene=current
- $('.slider span').textContent='0'+(current+1)
- $('.track').style.setProperty('--slide',current)
+for(const [trigger,id] of [['.film','.brand-reel'],['.movie','.meeting']]){
+ const modal=$(id),player=modal.querySelector('video')
+ $(trigger).onclick=()=>{modal.showModal();player.play().catch(()=>{})}
+ modal.onclick=e=>{if(e.target!==player)modal.close()}
+ modal.onclose=()=>player.pause()
 }
-document.querySelectorAll('.slider button').forEach((button,i)=>button.onclick=()=>slide(i?1:-1))
-let x
-$('.hero').addEventListener('touchstart',e=>x=e.touches[0].clientX,{passive:true})
-$('.hero').addEventListener('touchend',e=>{const dx=x-e.changedTouches[0].clientX;if(Math.abs(dx)>65)slide(dx>0?1:-1)})
 async function updateShorts(){
  if(location.protocol==='file:'||document.hidden)return
  try{
