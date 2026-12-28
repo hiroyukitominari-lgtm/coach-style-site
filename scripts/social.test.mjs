@@ -38,3 +38,14 @@ test('X API rejects foreign authors, reposts and old IDs',async()=>{
   await assert.rejects(officialX('test',newer,request))
   await assert.rejects(officialX('',id,request))
 })
+
+import {latestNotes} from './note.mjs'
+test('note selects two distinct official articles by date, decoding XML titles',()=>{
+  const article=(id,date,account='coach_style')=>`<item><title>A &amp; B</title><link>https://note.com/${account}/n/${id}</link><pubDate>2026-12-${date}T00:00:00Z</pubDate></item>`
+  const feed='<rss><channel>'+article('na',11)+article('nb',13)+article('nb',13)+article('nc',12)+article('nd',14,'other')+'</channel></rss>'
+  const notes=latestNotes(feed)
+  assert.deepEqual(notes.map(n=>n.id),['nb','nc'])
+  assert.equal(notes[0].title,'A & B')
+  assert.throws(()=>latestNotes('<rss/>'))
+  assert.throws(()=>latestNotes(feed.slice(0,-4)))
+})

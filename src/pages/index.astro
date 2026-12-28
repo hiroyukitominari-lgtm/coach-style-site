@@ -18,7 +18,7 @@ const x='https://x.com/coachstyle_jp'
 const note='https://note.com/coach_style'
 const nav=[['Play','戦術体験'],['Programs','オンライン勉強会'],['Voices','参加者の声'],['Channels','SNS']]
 import social from '../social.json'
-const {shorts,post}=social
+const {shorts,post,notes}=social
 const posted=new Date(Number(BigInt(post.id)>>22n)+1288834974657).toLocaleDateString('ja-JP',{dateStyle:'long',timeZone:'Asia/Tokyo'})
 const voices=[
  ['tanaka','田中 大智','ジュニア年代指導者','他チームの指導者と話すことで、自分の練習メニューを見直すきっかけになりました。翌週のトレーニングからすぐ試せる学びがあります。'],
@@ -136,9 +136,8 @@ const steps=[['プレーを観る','同じ失点シーンでも、ボールに�
 </a>
 <h4>note<span>指導コラム</span></h4>
 <p>練習の組み立て方や選手への声かけを、現場の具体例から考えます。</p>
-<ul>
-  <li><a href={note+'/n/n0f62657f742e'} target="_blank" rel="noopener">練習が止まったら、条件を一つ変える。ジュニアの練習ゲーム観察シート</a></li>
-  <li><a href={note+'/n/nc5133e5e23c4'} target="_blank" rel="noopener">ボールが外に出たら、誰が再開する？いつも同じ子に任せない練習の工夫</a></li>
+<ul data-latest={notes[0].time}>
+  {notes.map(({id,title})=><li><a href={note+'/n/'+id} target="_blank" rel="noopener">{title}</a></li>)}
 </ul>
 <a class="btn" href={note} target="_blank" rel="noopener">noteで指導コラムを読む<i></i></a>
 </article>
@@ -190,7 +189,28 @@ async function updateShorts(){
    if(next.length && next.some((a,i)=>a.href!==cards[i]?.href||a.textContent!==cards[i]?.textContent))$('.clips').replaceChildren(...next)
  }catch{/* Keep the last verified channel snapshot. */}
 }
+async function updateNotes(){
+ if(location.protocol==='file:'||document.hidden)return
+ const list=$('.columns ul')
+ try{
+   const response=await fetch('/api/note')
+   if(!response.ok)return
+   const notes=await response.json()
+   if(notes.length!==2||notes[0].time<Number(list.dataset.latest))return
+   const links=list.querySelectorAll('a')
+   if(!notes.every(({id,title})=>/^n[a-z0-9]+$/.test(id)&&typeof title==='string'&&title.trim()))return
+   notes.forEach(({id,title},i)=>{
+     const url='https://note.com/coach_style/n/'+id
+     if(links[i].href!==url)links[i].href=url
+     if(links[i].textContent!==title)links[i].textContent=title
+   })
+   list.dataset.latest=notes[0].time
+ }catch{/* Keep the last verified articles when note is unavailable. */}
+}
 updateShorts()
 setInterval(updateShorts,900000)
+updateNotes()
+setInterval(updateNotes,900000)
+document.addEventListener('visibilitychange',updateNotes)
 </script>
 </body></html>
