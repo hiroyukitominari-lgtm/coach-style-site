@@ -205,10 +205,11 @@ h2 small{margin-left:12px;font-size:11px;letter-spacing:0}
 .column-art span{display:block;font:bold 3.2cqw Arial;letter-spacing:.13em;color:#eee}
 .column-art b{display:block;font-size:8.8cqw;letter-spacing:-.055em;line-height:1.35;transform:skew(-8deg)}
 .columns h4 span{font-size:14px;color:#ccc}
-.columns p{margin:0;font-size:15px;line-height:1.75}
-.columns ul{padding:0;margin:20px 0 28px;list-style:none;border-top:1px solid #444}
-.columns li a{display:block;font-size:14px;line-height:1.7;font-weight:bold;border-bottom:1px solid #444;padding:16px 0 16px 18px;position:relative}
-.columns li a:before{content:"";position:absolute;left:0;top:22px;width:6px;height:12px;background:var(--red);transform:skew(-12deg)}
+.columns ul{padding:0;margin:0 0 28px;list-style:none;display:grid;gap:22px}
+.columns li a{display:block;font-size:14px;line-height:1.6;font-weight:bold}
+.columns li img:not([hidden]){display:block;width:100%;height:auto;aspect-ratio:800/419;object-fit:contain;background:#101011;border-radius:5px;margin-bottom:10px}
+.columns li img[hidden]{display:none}
+.columns li span{display:block;text-wrap:balance;border-left:3px solid var(--red);padding-left:10px}
 .columns li a:hover{color:#ff6573}
 @media(max-width:1099px){
   .social{grid-template-columns:1fr;max-width:520px;gap:32px}

@@ -49,3 +49,9 @@ test('note selects two distinct official articles by date, decoding XML titles',
   assert.throws(()=>latestNotes('<rss/>'))
   assert.throws(()=>latestNotes(feed.slice(0,-4)))
 })
+
+test('note keeps the matching cover, never a profile image or unrelated host',()=>{
+  const item=(id,day,host)=>`<item><link>https://note.com/coach_style/n/${id}</link><title>${id}</title><pubDate>2026-12-${day}T00:00:00Z</pubDate><media:thumbnail>https://${host}/${id}.png?w=800&amp;q=90</media:thumbnail><note:creatorImage>other</note:creatorImage></item>`
+  const notes=latestNotes('<rss>'+item('na',11,'assets.st-note.com.example.org')+item('nb',12,'assets.st-note.com')+'</rss>')
+  assert.deepEqual(notes.map(n=>n.thumbnail),['https://assets.st-note.com/nb.png?w=800&q=90',''])
+})

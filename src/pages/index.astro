@@ -135,9 +135,11 @@ const steps=[['プレーを観る','同じ失点シーンでも、ボールに�
   <div><span>COACH STYLE　 /　 note</span><b>指導のヒント。</b></div>
 </a>
 <h4>note<span>指導コラム</span></h4>
-<p>練習の組み立て方や選手への声かけを、現場の具体例から考えます。</p>
 <ul data-latest={notes[0].time}>
-  {notes.map(({id,title})=><li><a href={note+'/n/'+id} target="_blank" rel="noopener">{title}</a></li>)}
+  {notes.map(({id,title,thumbnail})=><li><a href={note+'/n/'+id} target="_blank" rel="noopener">
+    {thumbnail && <img src={thumbnail} loading="lazy" decoding="async" referrerpolicy="no-referrer" width="800" height="419" alt=""/>}
+    <span>{title}</span>
+  </a></li>)}
 </ul>
 <a class="btn" href={note} target="_blank" rel="noopener">noteで指導コラムを読む<i></i></a>
 </article>
@@ -189,6 +191,12 @@ async function updateShorts(){
    if(next.length && next.some((a,i)=>a.href!==cards[i]?.href||a.textContent!==cards[i]?.textContent))$('.clips').replaceChildren(...next)
  }catch{/* Keep the last verified channel snapshot. */}
 }
+function watchThumbnail(img){
+ const hide=()=>img.hidden=true
+ img.addEventListener('error',hide)
+ if(img.complete&&!img.naturalWidth)hide()
+}
+document.querySelectorAll('.columns li img').forEach(watchThumbnail)
 async function updateNotes(){
  if(location.protocol==='file:'||document.hidden)return
  const list=$('.columns ul')
@@ -199,10 +207,25 @@ async function updateNotes(){
    if(notes.length!==2||notes[0].time<Number(list.dataset.latest))return
    const links=list.querySelectorAll('a')
    if(!notes.every(({id,title})=>/^n[a-z0-9]+$/.test(id)&&typeof title==='string'&&title.trim()))return
-   notes.forEach(({id,title},i)=>{
+   notes.forEach(({id,title,thumbnail},i)=>{
      const url='https://note.com/coach_style/n/'+id
      if(links[i].href!==url)links[i].href=url
-     if(links[i].textContent!==title)links[i].textContent=title
+     const label=links[i].querySelector('span')
+     if(label.textContent!==title)label.textContent=title
+     const previous=links[i].querySelector('img')
+     if(typeof thumbnail!=='string'||!thumbnail.startsWith('https://assets.st-note.com/')){
+       previous?.remove()
+     }else if(previous?.src!==thumbnail||previous.hidden){
+       const img=new Image(800,419)
+       img.alt=''
+       img.loading='lazy'
+       img.decoding='async'
+       img.referrerPolicy='no-referrer'
+       img.src=thumbnail
+       watchThumbnail(img)
+       if(previous)previous.replaceWith(img)
+       else links[i].prepend(img)
+     }
    })
    list.dataset.latest=notes[0].time
  }catch{/* Keep the last verified articles when note is unavailable. */}

@@ -6,7 +6,7 @@ export function latestNotes(xml) {
   const items = []
   let item, field
   parser.onopentag = ({name}) => {
-    if (name === 'item') item = {title:'',link:'',pubDate:''}
+    if (name === 'item') item = {title:'',link:'',pubDate:'','media:thumbnail':''}
     field = name
   }
   parser.ontext = parser.oncdata = text => {
@@ -18,7 +18,9 @@ export function latestNotes(xml) {
     const id = /^https:\/\/note\.com\/coach_style\/n\/(n[a-z0-9]+)$/.exec(item.link.trim())?.[1]
     const time = Date.parse(item.pubDate)
     const title = item.title.trim()
-    if (id && title && Number.isFinite(time)) items.push({id,title,time})
+    const image = item['media:thumbnail'].trim()
+    const thumbnail = image.startsWith('https://assets.st-note.com/') ? image : ''
+    if (id && title && Number.isFinite(time)) items.push({id,title,time,thumbnail})
     item = null
   }
   parser.write(xml).close()
