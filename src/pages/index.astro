@@ -4,7 +4,6 @@ import { readFileSync } from 'node:fs'
 import '../style.css'
 import '../match.css'
 import Decision from '../Decision.astro'
-import Contact from '../Contact.astro'
 import Founder from '../Founder.astro'
 // Public assets are cached as immutable for a year. Give each cut a distinct URL.
 function filmAsset(name: string) {
@@ -16,6 +15,7 @@ const line='https://lin.ee/W97OH5FE'
 const mosh='https://mosh.jp/services/367952?openExternalBrowser=1'
 const yt='https://www.youtube.com/@coachstyle_jp'
 const x='https://x.com/coachstyle_jp'
+const note='https://note.com/coach_style'
 const nav=[['Play','戦術体験'],['Programs','オンライン勉強会'],['Voices','参加者の声'],['Channels','SNS']]
 import social from '../social.json'
 const {shorts,post}=social
@@ -97,13 +97,24 @@ const steps=[['プレーを観る','同じ失点シーンでも、ボールに�
 <a class="btn" href={mosh}>料金を確認して入会する<i></i></a></article>
 </div>
 </section>
+<section id="contact" class="pad">
+<div><h2>LINE<small>COACH STYLE 公式LINE</small></h2>
+<h3>次の勉強会で会いましょう！</h3>
+<p>無料体験をご希望の方は、友だち追加後に<br/><strong>「勉強会の体験希望」</strong>と送ってください。<br/>勉強会やイベントの最新情報もお届けします。</p>
+</div>
+<a class="manabu" href={line} aria-label="COACH STYLE公式LINEを友だち追加">
+  <img class="line-banner" loading="lazy" width="1200" height="346" src="./assets/coach-style-line-banner.webp" alt="COACH STYLE 公式LINE 友だち追加はこちら"/>
+  <img class="qr" loading="lazy" src="./assets/line-982ofzud.png" alt="公式LINEの友だち追加用QRコード" width="360" height="360"/>
+  <img class="guide" width="851" height="315" loading="lazy" src="./assets/coach-style-register.webp" alt="四道 学からのメッセージ「登録してね！」"/>
+</a>
+</section>
 <section id="channels" class="pad">
 <h2>Follow Us<small>公式SNS</small></h2>
 <h3>練習のヒントを、SNSでも。</h3>
 <div class="pair social">
 <article>
 <a class="channel-banner" href={yt} target="_blank" rel="noopener">
-  <img src="./assets/yt-coachstyle.webp" alt="COACH STYLE 公式YouTubeチャンネル「指導に、スタイルを。」" width="1060" height="175" loading="lazy" decoding="async"/>
+  <img src="./assets/youtube-channel-3x1.webp" alt="COACH STYLE 公式YouTubeチャンネル「指導に、スタイルを。」" width="684" height="228" loading="lazy" decoding="async"/>
 </a>
 <h4><span class="yt"></span>YouTube Shorts</h4>
 <div class="clips">{shorts.map(([id,title])=><a href={"https://www.youtube.com/shorts/"+id} target="_blank" rel="noopener"><div><img loading="lazy" referrerpolicy="no-referrer" src={'https://i.ytimg.com/vi/'+id+'/frame0.jpg'} alt={title}/><span>▶</span></div>{title}</a>)}</div>
@@ -118,10 +129,21 @@ const steps=[['プレーを観る','同じ失点シーンでも、ボールに�
 <p>{post.text}</p>
 <span>元の投稿を見る ↗</span></a>
 <a class="btn" href={x} target="_blank" rel="noopener">公式Xをフォロー<i></i></a></article>
+<article class="columns">
+<a class="channel-banner column-art" href={note} target="_blank" rel="noopener" aria-label="COACH STYLEの指導コラムをnoteで読む">
+  <img src="./icon.png" alt="" width="128" height="128" loading="lazy" decoding="async"/>
+  <div><span>COACH STYLE　 /　 note</span><b>指導のヒント。</b></div>
+</a>
+<h4>note<span>指導コラム</span></h4>
+<p>練習の組み立て方や選手への声かけを、現場の具体例から考えます。</p>
+<ul>
+  <li><a href={note+'/n/n0f62657f742e'} target="_blank" rel="noopener">練習が止まったら、条件を一つ変える。ジュニアの練習ゲーム観察シート</a></li>
+  <li><a href={note+'/n/nc5133e5e23c4'} target="_blank" rel="noopener">ボールが外に出たら、誰が再開する？いつも同じ子に任せない練習の工夫</a></li>
+</ul>
+<a class="btn" href={note} target="_blank" rel="noopener">noteで指導コラムを読む<i></i></a>
+</article>
 </div>
-<a class="note" href="https://note.com/coach_style" target="_blank" rel="noopener">note <small>指導コラムを読む</small><i></i></a>
 </section>
-<Contact line={line}/>
 </main>
 <footer><a class="logo" href="#top"><img src="./icon.png" alt="" width="40" height="40"/>COACH STYLE</a><small>© 2026 COACH STYLE</small><a href="#top" aria-label="トップへ"><i></i></a></footer>
 <dialog class="brand-reel" aria-label="COACH STYLE 紹介PV">
