@@ -33,6 +33,7 @@ h1 em{background:linear-gradient(165deg,#ff4433 0%,#ff1726 44%,#bb0014 90%);back
 }
 .film b:before{content:'';border:solid transparent;border-width:9px 0 9px 14px;border-left-color:white;margin-left:2px}
 .brand-reel{width:min(97vw,138svh,1280px);overflow:hidden}
+.film-credit{position:absolute;left:14px;top:12px;color:#ccc;font:12px/1.3 Arial,sans-serif;pointer-events:none}
 .brand-reel video{width:100%;aspect-ratio:16/9}
 body:has(dialog[open]){overflow:hidden}
 .sparks{position:absolute;inset:0;pointer-events:none;z-index:-1;overflow:hidden;mask-image:linear-gradient(90deg,transparent 10%,black 55%)}
