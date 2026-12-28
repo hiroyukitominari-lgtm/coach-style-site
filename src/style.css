@@ -197,3 +197,7 @@ h2 small{margin-left:12px;font-size:11px;letter-spacing:0}
 #contact h2{justify-content:center;margin-bottom:22px}
 .manabu{width:min(100%,540px)}
 }
+.social article{--inset:clamp(20px,3vw,54px);padding:0 var(--inset) var(--inset)}
+.channel-banner{display:block;margin:0 calc(-1 * var(--inset)) 24px;aspect-ratio:3/1;overflow:hidden;background:#090909}
+.channel-banner img{width:100%;height:100%;object-fit:contain;display:block}
+.social article:first-child .channel-banner img{object-fit:cover;aspect-ratio:3.8/1;height:auto;margin-block:3.5%}

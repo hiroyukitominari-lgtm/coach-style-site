@@ -111,10 +111,18 @@ const steps=[['プレーを観る','同じ失点シーンでも、ボールに�
 <h2>Follow Us<small>公式SNS</small></h2>
 <h3>練習のヒントを、SNSでも。</h3>
 <div class="pair social">
-<article><h4><span class="yt"></span>YouTube Shorts</h4>
+<article>
+<a class="channel-banner" href={yt} target="_blank" rel="noopener">
+  <img src="./assets/yt-coachstyle.webp" alt="COACH STYLE 公式YouTubeチャンネル「指導に、スタイルを。」" width="1060" height="175" loading="lazy" decoding="async"/>
+</a>
+<h4><span class="yt"></span>YouTube Shorts</h4>
 <div class="clips">{shorts.map(([id,title])=><a href={"https://www.youtube.com/shorts/"+id} target="_blank" rel="noopener"><div><img loading="lazy" referrerpolicy="no-referrer" src={'https://i.ytimg.com/vi/'+id+'/frame0.jpg'} alt={title}/><span>▶</span></div>{title}</a>)}</div>
 <a class="btn" href={yt+'?sub_confirmation=1'} target="_blank" rel="noopener">チャンネル登録<i></i></a></article>
-<article><h4>𝕏　@coachstyle_jp</h4>
+<article>
+<a class="channel-banner" href={x} target="_blank" rel="noopener">
+  <img src="./assets/x-coachstyle.webp" alt="COACH STYLE 公式X「フットサルから学ぶ指導者コミュニティ」" width="1500" height="500" loading="lazy" decoding="async"/>
+</a>
+<h4>𝕏　@coachstyle_jp</h4>
 <a class="post" href={x+'/status/'+post.id} target="_blank" rel="noopener">
 <strong>COACH STYLE</strong> <small>@coachstyle_jp · {posted}</small>
 <p>{post.text}</p>
