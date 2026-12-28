@@ -1,0 +1,47 @@
+<section class="pad" id="founder" aria-labelledby="founder-title">
+  <div class="founder-grid">
+    <div class="profile">
+      <h2 id="founder-title"><span lang="en">MESSAGE FROM<br/>THE FOUNDER</span><small>代表メッセージ</small></h2>
+      <figure>
+        <img loading="lazy" decoding="async" src="./assets/hiroyuki-tominari.png" alt="COACH STYLE代表 冨成 弘之" width="148" height="176"/>
+        <figcaption>冨成 弘之<span lang="en">Hiroyuki Tominari</span></figcaption>
+      </figure>
+    </div>
+    <div class="letter">
+      <p>指導者は、いつも誰かの成長を支える存在です。でもその一方で、自分自身の悩みや迷いを、ひとりで抱え込んでしまうことも少なくありません。</p>
+      <p>COACH STYLEは、そんな指導者がラフに語り合いながらも、本質的に学び合える場所をつくりたいという想いから生まれました。</p>
+      <p>フットサルを起点に、技術・戦術・コーチング・チームづくり・指導哲学を深め、サッカーやフットボール全体の未来に<span class="phrase">つなげていく。</span></p>
+      <p>立場やカテゴリーを越えて、全国の指導者がつながり、刺激し合い、共に成長していく。</p>
+      <p>正解を押しつける場所ではなく、それぞれの指導に“スタイル”を見つける場所。悩んだ時に戻ってこられる場所。<strong>挑戦する指導者を、ひとりにしない場所。</strong></p>
+      <p>ここから、フットサルの価値をもっと広げていきたい。そして、フットボールの未来を一緒に蹴り出していきたい。</p>
+      <p class="closing"><span>指導に、スタイルを。</span><wbr/>ブレずにやってこうよ。</p>
+    </div>
+  </div>
+</section>
+<style>
+  #founder{background:linear-gradient(115deg,#1a1a1e,#0d0d0f 60%);border-bottom:1px solid #fff2}
+  .founder-grid{display:grid;grid-template-columns:35% 1fr;gap:6%;max-width:1230px;margin:auto;align-items:start}
+  .profile{position:sticky;top:calc(var(--bar) + 32px)}
+  h2{display:block;transform:none;font-size:clamp(40px,4.65vw,67px);line-height:1.04;letter-spacing:0}
+  h2:before{display:none}
+  h2 span{display:block;transform:skew(-8deg);padding-left:.1em}
+  h2 small{display:flex;align-items:center;gap:12px;margin:20px 0 0;transform:none;font-size:15px}
+  h2 small:before{content:"";background:var(--red);width:36px;height:3px}
+  figure{display:flex;align-items:end;gap:24px;padding:0 0 6px 6px}
+  figure img{width:clamp(106px,11vw,148px);height:auto;aspect-ratio:148/176;box-shadow:-6px 6px var(--red)}
+  figcaption{text-align:left;font-size:clamp(19px,2vw,27px);letter-spacing:.08em}
+  figcaption span{display:block;font:normal 13px Arial;letter-spacing:.06em;color:#c7c7ca;margin-top:8px}
+  .letter p{color:#e0e0e3;letter-spacing:.035em;line-height:2;margin:0 0 1.1em;line-break:strict}
+  strong{color:white;text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:5px}
+  .letter .closing{color:white;font-size:clamp(18px,1.7vw,25px);font-weight:bold;line-height:1.65;margin:1.4em 0 0}
+  .phrase,.closing span{display:inline-block}
+  @media(max-width:900px){
+    .founder-grid{display:block;max-width:640px}
+    .profile{position:static;margin-bottom:34px}
+    h2{font-size:clamp(37px,10.7vw,55px);margin-bottom:26px}
+    figure img{width:120px}
+    .letter p{font-size:16px;line-height:1.95}
+    .closing span{display:block}
+  }
+  @media(max-height:610px){.profile{position:static}}
+</style>
