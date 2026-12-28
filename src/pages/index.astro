@@ -5,7 +5,11 @@ import '../style.css'
 import '../match.css'
 import Decision from '../Decision.astro'
 // Public assets are cached as immutable for a year. Give each cut a distinct URL.
-const filmVersion = createHash('sha256').update(readFileSync('public/assets/brand-film.mp4')).digest('hex').slice(0, 12)
+function filmAsset(name: string) {
+  const version = createHash('sha256').update(readFileSync('public/assets/' + name)).digest('hex').slice(0, 12)
+  return './assets/' + name + '?v=' + version
+}
+const poster = filmAsset('talk15-poster.webp')
 const line='https://lin.ee/W97OH5FE'
 const mosh='https://mosh.jp/services/367952?openExternalBrowser=1'
 const yt='https://www.youtube.com/@coachstyle_jp'
@@ -56,7 +60,10 @@ const steps=[['プレーを観る','同じ失点シーンでも、ボールに�
 </div>
 <div class="bottom">
 <a href="#play" class="scroll">SCROLL</a>
-<button class="film" aria-haspopup="dialog"><span class="still"><b></b></span><span><small>15秒で見る</small>COACH STYLE</span></button>
+<button class="film" aria-haspopup="dialog" aria-label="COACH STYLEの紹介PVを再生（15秒・音声なし）">
+  <span class="still"><img src={poster} alt="" width="800" height="450" fetchpriority="low"/><b></b></span>
+  <span><small>紹介PVを再生　/　15秒</small>COACH STYLE</span>
+</button>
 </div>
 </section>
 <Decision/>
@@ -116,7 +123,13 @@ const steps=[['プレーを観る','同じ失点シーンでも、ボールに�
 </section>
 </main>
 <footer><a class="logo" href="#top"><img src="./icon.png" alt="" width="40" height="40"/>COACH STYLE</a><small>© 2026 COACH STYLE</small><a href="#top" aria-label="トップへ"><i></i></a></footer>
-<dialog class="brand-reel" aria-label="COACH STYLE ブランドムービー"><button aria-label="閉じる">×</button><video controls playsinline preload="none" aria-label="その一言で、選手は変わるか。オンライン勉強会で、ひとつのプレーに、いくつもの視点。仲間と学び、コートへ。指導に、スタイルを。" src={'./assets/brand-film.mp4?v=' + filmVersion}></video></dialog>
+<dialog class="brand-reel" aria-label="COACH STYLE 紹介PV">
+  <button aria-label="閉じる">×</button>
+  <video controls playsinline preload="none" poster={poster} aria-label="学びを深める。現場で試す。仲間と、成長する。四道学の指導とオンライン勉強会の様子（音声なし）">
+    <source media="(max-width: 1024px), (pointer: coarse)" src={filmAsset('brand-film.mp4')} type="video/mp4"/>
+    <source src={filmAsset('brand-film-hd.mp4')} type="video/mp4"/>
+  </video>
+</dialog>
 <dialog class="meeting" aria-label="オンライン勉強会紹介動画"><button aria-label="閉じる">×</button><video controls playsinline preload="none" poster="./assets/coach-style-zoom-study.webp" src="./assets/coach-style-introduction.mp4"></video></dialog>
 <script is:inline>
 const $=s=>document.querySelector(s), menu=$('#menu')
