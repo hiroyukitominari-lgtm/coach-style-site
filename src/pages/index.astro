@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs'
 import '../style.css'
 import '../match.css'
 import Decision from '../Decision.astro'
+import Contact from '../Contact.astro'
 import Founder from '../Founder.astro'
 // Public assets are cached as immutable for a year. Give each cut a distinct URL.
 function filmAsset(name: string) {
@@ -96,17 +97,6 @@ const steps=[['プレーを観る','同じ失点シーンでも、ボールに�
 <a class="btn" href={mosh}>料金を確認して入会する<i></i></a></article>
 </div>
 </section>
-<section id="contact" class="pad">
-<div><h2>LINE<small>COACH STYLE 公式LINE</small></h2>
-<h3>次の勉強会で会いましょう！</h3>
-<p>無料体験をご希望の方は、友だち追加後に<br/><strong>「勉強会の体験希望」</strong>と送ってください。<br/>勉強会やイベントの最新情報もお届けします。</p>
-</div>
-<a class="manabu" href={line} aria-label="COACH STYLE公式LINEを友だち追加">
-  <img class="line-banner" loading="lazy" width="1200" height="346" src="./assets/coach-style-line-banner.webp" alt="COACH STYLE 公式LINE 友だち追加はこちら"/>
-  <img class="qr" loading="lazy" src="./assets/line-982ofzud.png" alt="公式LINEの友だち追加用QRコード" width="360" height="360"/>
-  <img class="guide" width="851" height="315" loading="lazy" src="./assets/coach-style-register.webp" alt="四道 学からのメッセージ「登録してね！」"/>
-</a>
-</section>
 <section id="channels" class="pad">
 <h2>Follow Us<small>公式SNS</small></h2>
 <h3>練習のヒントを、SNSでも。</h3>
@@ -131,6 +121,7 @@ const steps=[['プレーを観る','同じ失点シーンでも、ボールに�
 </div>
 <a class="note" href="https://note.com/coach_style" target="_blank" rel="noopener">note <small>指導コラムを読む</small><i></i></a>
 </section>
+<Contact line={line}/>
 </main>
 <footer><a class="logo" href="#top"><img src="./icon.png" alt="" width="40" height="40"/>COACH STYLE</a><small>© 2026 COACH STYLE</small><a href="#top" aria-label="トップへ"><i></i></a></footer>
 <dialog class="brand-reel" aria-label="COACH STYLE 紹介PV">
