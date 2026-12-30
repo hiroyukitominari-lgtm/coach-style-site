@@ -5,6 +5,7 @@ import '../style.css'
 import '../match.css'
 import Decision from '../Decision.astro'
 import Founder from '../Founder.astro'
+import Playbook from '../Playbook.astro'
 // Public assets are cached as immutable for a year. Give each cut a distinct URL.
 function filmAsset(name: string) {
   const version = createHash('sha256').update(readFileSync('public/assets/' + name)).digest('hex').slice(0, 12)
@@ -81,6 +82,7 @@ const steps=[['プレーを観る','同じ失点シーンでも、ボールに�
 <details><summary>オンライン勉強会の資料を見る</summary>
 <div class="pair">{[1,2].map(i=><a href={'./assets/coach-style-study-'+i+'.webp'} target="_blank" rel="noopener"><img loading="lazy" src={'./assets/coach-style-study-'+i+'.webp'} alt={i===1?'数的不均衡の指導法':'2対1・3対2における攻守のキーファクター'}/></a>)}</div></details>
 </section>
+<Playbook line={line}/>
 <section class="pad light" id="voices">
 <h2>Voices<small>参加者の声</small></h2>
 <div class="pair">{voices.map(([file,name,role,quote])=><blockquote><p>{quote}</p><div><img loading="lazy" width="64" height="64" src={'./assets/'+file+'-portrait.jpg'} alt=""/><div><small>{role}</small>{name}</div></div></blockquote>)}</div>

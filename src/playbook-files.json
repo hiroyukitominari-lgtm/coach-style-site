@@ -1,0 +1,32 @@
+[
+  {
+    "pdf": "coach-style-vol01-free.pdf",
+    "cover": "cover-1.webp",
+    "pages": 8,
+    "sha256": "e02497bc933aeeb64f56e6a8c6cf3e84e6e0a3425ecca15c802b85130ee0747f"
+  },
+  {
+    "pdf": "coach-style-vol02-free.pdf",
+    "cover": "cover-2.webp",
+    "pages": 9,
+    "sha256": "be7bb3e7c807970457fc5a46dbbd0dc41678a6cc2b5db4c5b92b16cc04a711ac"
+  },
+  {
+    "pdf": "coach-style-vol03-free.pdf",
+    "cover": "cover-3.webp",
+    "pages": 9,
+    "sha256": "ae1ebe651ae05d3657f6ef4983b2cc24b7a3f9446644bb7d5ec1b59902efd6f6"
+  },
+  {
+    "pdf": "coach-style-vol04-free.pdf",
+    "cover": "cover-4.webp",
+    "pages": 10,
+    "sha256": "c296230006629f84b856aaf4f7c3c3e2314799e1c74e6ecc8571ee5578fca810"
+  },
+  {
+    "pdf": "coach-style-vol05-free.pdf",
+    "cover": "cover-5.webp",
+    "pages": 11,
+    "sha256": "881fe7eaf3153f6017687caa3ae904dc93e2b189e5384bfb0d36757895053a14"
+  }
+]

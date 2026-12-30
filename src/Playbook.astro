@@ -1,0 +1,73 @@
+---
+import books from './playbook.json'
+import files from './playbook-files.json'
+const {line}=Astro.props
+if(files.length !== 5 || files.some((file,i) => file.pages !== books[i][1])) throw Error('教材ファイルと紹介の不一致')
+---
+<section class="pad" id="playbook" aria-labelledby="pb-title">
+<div class="wrap">
+<h2 id="pb-title">Field Playbook<small>指導者のための無料教材</small></h2>
+<p class="lead">全5冊・47ページ。登録不要で、必要な一冊から無料でダウンロードできます。</p>
+<div class="shelf">
+{books.map(([title,pages,description,example],i)=>{
+ const file=files[i]
+ return <article>
+ <div class="book">
+ <img fetchpriority="low" decoding="async" width="360" height="509" alt="" src={'./playbook/'+file.cover}/>
+ <div><div class="tag">VOL. 0{i+1}　/　無料</div><h3>{title}</h3></div>
+ </div>
+ <p>{description}</p>
+ <details><summary>指導のヒントを読む</summary><p>{example}</p>
+ {i===0 && <a class="check" href="./playbook/checklist.html">15項目をチェックする →</a>}</details>
+ <a class="dl" href={'./playbook/'+file.pdf} download aria-label={title+' 全編PDFを無料ダウンロード'}>無料ダウンロード <span>PDF・{pages}頁 ↓</span></a>
+ </article>
+})}
+</div>
+<a class="optional" href={line} referrerpolicy="no-referrer">指導のヒントを公式LINEでも受け取る ↗</a>
+</div>
+</section>
+<style>
+#playbook{background:linear-gradient(125deg,#222225,#0b0b0d 65%)}
+.wrap{max-width:1340px;margin:auto}
+#pb-title{margin-bottom:22px}
+#playbook p{line-height:1.75;color:#e1e1e4}
+.lead{margin-bottom:32px;font-weight:bold}
+.shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start}
+article{padding:22px;background:#1b1b1e;border-top:3px solid var(--red)}
+.book{display:grid;grid-template-columns:32% 1fr;gap:16px;align-items:center}
+.book img{width:100%;aspect-ratio:360/509;height:auto;box-shadow:5px 6px 14px #0008}
+#playbook details{padding:0;margin:0;border:none}#playbook .book img{margin-bottom:0}#playbook summary{padding:0;font-size:15px}#playbook details p{padding:0;margin:0 0 10px}
+.tag{font:bold 13px Arial;color:#ff838c;margin-bottom:8px}
+h3{font-size:clamp(17px,1.37vw,22px);line-height:1.45;text-wrap:pretty}
+article>p{margin:20px 0 10px;min-height:5.25em}
+summary,.dl,.check,.optional{display:flex;justify-content:space-between;align-items:center;min-height:48px;font-size:15px;font-weight:bold;cursor:pointer}
+summary{border-top:1px solid #ffffff35;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'＋';font-size:20px}
+details[open] summary:after{content:'−'}
+.check,.optional{text-decoration:underline;text-underline-offset:4px}
+.optional{width:fit-content;margin:20px auto 0;text-align:center}
+.dl{background:#ca1020;padding:0 14px;margin-top:12px}
+.dl span{font-size:13px}
+.dl:hover{background:#e31828}
+#playbook :focus-visible{outline:3px solid #ffce45;outline-offset:4px}
+@media(min-width:1200px){
+ article:first-child{grid-row:span 2;align-self:stretch;display:flex;flex-direction:column}
+ article:first-child .book{display:block}
+ article:first-child img{width:76%;margin:12px auto 32px;transform:rotate(-4deg)}
+ article:first-child h3{font-size:clamp(22px,1.9vw,29px)}
+ article:first-child>p{flex:1}
+}
+@media(max-width:1199px){.shelf{grid-template-columns:1fr 1fr}}
+@media(max-width:800px){
+ .shelf{grid-template-columns:1fr}
+ #pb-title{display:block;font-size:clamp(32px,10vw,52px);transform:none}
+ #pb-title:before{display:none}
+ #pb-title small{display:block;margin:12px 0;transform:none;font-size:14px}
+ article{padding:18px}
+ article>p{min-height:0}
+ .dl{font-size:14px;padding:0 10px}
+ .dl span{font-size:12px}
+ .optional{font-size:14px}
+}
+</style>
