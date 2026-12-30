@@ -82,11 +82,11 @@ const steps=[['プレーを観る','同じ失点シーンでも、ボールに�
 <details><summary>オンライン勉強会の資料を見る</summary>
 <div class="pair">{[1,2].map(i=><a href={'./assets/coach-style-study-'+i+'.webp'} target="_blank" rel="noopener"><img loading="lazy" src={'./assets/coach-style-study-'+i+'.webp'} alt={i===1?'数的不均衡の指導法':'2対1・3対2における攻守のキーファクター'}/></a>)}</div></details>
 </section>
-<Playbook line={line}/>
 <section class="pad light" id="voices">
 <h2>Voices<small>参加者の声</small></h2>
 <div class="pair">{voices.map(([file,name,role,quote])=><blockquote><p>{quote}</p><div><img loading="lazy" width="64" height="64" src={'./assets/'+file+'-portrait.jpg'} alt=""/><div><small>{role}</small>{name}</div></div></blockquote>)}</div>
 </section>
+<Playbook line={line}/>
 <Founder/>
 <section class="pad" id="flow">
 <h2>Join Us<small>体験・入会方法</small></h2>
