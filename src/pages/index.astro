@@ -17,7 +17,7 @@ const mosh='https://mosh.jp/services/367952?openExternalBrowser=1'
 const yt='https://www.youtube.com/@coachstyle_jp'
 const x='https://x.com/coachstyle_jp'
 const note='https://note.com/coach_style'
-const nav=[['Play','戦術体験'],['Programs','オンライン勉強会'],['Voices','参加者の声'],['Channels','SNS']]
+const nav=[['Play','戦術体験'],['Programs','オンライン勉強会'],['Voices','参加者の声'],['Playbook','教材を無料ダウンロード'],['Channels','SNS']]
 import social from '../social.json'
 const {shorts,post,notes}=social
 const posted=new Date(Number(BigInt(post.id)>>22n)+1288834974657).toLocaleDateString('ja-JP',{dateStyle:'long',timeZone:'Asia/Tokyo'})
@@ -44,7 +44,18 @@ const steps=[['プレーを観る','同じ失点シーンでも、ボールに�
 <body id="top">
 <header>
 <a class="logo" href="#top"><img src="./icon.png" alt="" width="44" height="44"/>COACH STYLE</a>
-<nav id="nav">{nav.map(([id,jp])=><a href={'#'+id.toLowerCase()}>{jp}<small>{id}</small></a>)}</nav>
+<nav id="nav">
+  {nav.map(([id,jp])=>id==='Playbook' ?
+    <a class="guide-link" href="#playbook">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v13m-5-5 5 5 5-5M3 15v6h18v-6"/></svg>
+      <span><small lang="en">FIELD PLAYBOOK</small>{jp}</span>
+    </a> :
+    <a href={'#'+id.toLowerCase()}>{jp}<small>{id}</small></a>)}
+</nav>
+<a class="guide-shortcut" href="#playbook" aria-label="FIELD PLAYBOOK 教材を無料ダウンロード">
+  <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v13m-5-5 5 5 5-5M3 15v6h18v-6"/></svg>
+  無料教材
+</a>
 <a class="btn" href="#flow">体験・入会<i></i></a>
 <button id="menu" aria-expanded="false" aria-controls="nav" aria-label="メニュー"><span></span></button>
 </header>

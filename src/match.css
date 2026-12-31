@@ -132,3 +132,30 @@ h1{font-size:clamp(77px,min(22vw,11.8svh),112px);margin:.18em 0 .15em .055em}
 .movie span{font-size:11px;padding:6px 9px;gap:7px}
 .movie b{height:25px;width:25px}
 }
+
+/* FIELD PLAYBOOK */
+header a{transition:color .2s,background-color .2s,transform .2s}
+header .btn{white-space:nowrap}
+.guide-link{display:flex;align-items:center;justify-content:flex-start;gap:10px;min-height:44px;white-space:nowrap;letter-spacing:.025em}
+.guide-link small{display:block;color:#ff6774;font:bold 10px/1.4 Arial;letter-spacing:.13em;margin-bottom:2px}
+.guide-link svg,.guide-shortcut svg{color:#ff4756}
+.guide-shortcut{display:none}
+.guide-link:focus-visible,.guide-shortcut:focus-visible{outline:2px solid white;outline-offset:3px}
+@media(min-width:1001px) and (max-width:1150px){
+  header{padding-inline:3%}
+  nav{gap:1.5vw;margin-right:2vw;white-space:nowrap}
+}
+@media(max-width:1000px){
+  nav.open{max-height:calc(100dvh - var(--bar));overflow-y:auto}
+  .guide-shortcut{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;margin-left:auto;white-space:nowrap;font-weight:bold;font-size:13px}
+  header .btn{margin-left:20px}
+}
+@media(max-width:520px){
+  header{padding-inline:3%}
+  .guide-shortcut{flex-direction:column;gap:2px;font-size:11px;min-width:44px}
+  header .btn{margin-left:12px}
+}
+@media(max-width:370px){
+  header .btn{margin-left:6px}
+  header .logo{font-size:12px}
+}
