@@ -1,0 +1,75 @@
+---
+const voices = [
+  {
+    file: 'tanaka', name: '田中 大智', role: 'ジュニア年代指導者',
+    lead: '他チームの指導者と話すことで、自分の練習メニューを見直すきっかけになりました。',
+    body: 'コートの広さを少し変えるだけで、子どもの動きも変わる。翌週のトレーニングからすぐ試せる学びがあります。'
+  },
+  {
+    file: 'kobatake', name: '小畠 俊介', role: '女子フットサル指導者',
+    lead: '指導で悩んだときに相談できる場所があるのは心強いです。',
+    body: '選手への声かけやチームづくりを、前より具体的に考えられるようになりました。'
+  },
+  {
+    file: 'ogi', name: '荻窪 孝', role: 'ジュニア年代指導者',
+    lead: '「あの練習、どうだった？」と聞き合える仲間ができました。',
+    body: '子どもたちの反応を伝え合うと、次に試したいことが見えてきます。チームを越えて指導者同士がつながる良さを感じます。'
+  },
+  {
+    file: 'aiba', name: '饗場 健', role: '大学年代指導者',
+    lead: '同じミスでも、すぐに伝える人もいれば、あえて待つ人もいる。',
+    body: '学生が自分で気づく時間を大切にするコーチの話が印象に残りました。自分と違う価値観に触れて、声をかけるタイミングを考え直しました。'
+  }
+]
+---
+<section class="pad light" id="voices" aria-labelledby="voices-heading">
+  <h2 id="voices-heading">Voices<small>参加者の声</small></h2>
+  <div class="voices-grid">
+    {voices.map(({file,name,role,lead,body}) => (
+      <article>
+        <div class="profile">
+          <div class="portrait">
+            <img class={file} loading="lazy" decoding="async" src={'./assets/'+file+'-portrait.jpg'} alt="" />
+          </div>
+          <div>
+            <h3>{name}<span>さん</span></h3>
+            {role && <small>{role}</small>}
+          </div>
+        </div>
+        <blockquote>
+          <strong>{lead}</strong>
+          <p>{body}</p>
+        </blockquote>
+      </article>
+    ))}
+  </div>
+</section>
+<style>
+  .voices-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;container-type:inline-size}
+  article{display:grid;grid-template-columns:32% 1fr;align-items:center;gap:6%;padding:clamp(22px,2.3vw,42px);background:white;border-top:4px solid var(--red);box-shadow:0 8px 20px #1111}
+  .profile{text-align:center}
+  .portrait{position:relative;width:100%;max-width:196px;aspect-ratio:1;border-radius:50%;overflow:hidden;margin:0 auto 18px;background:#ddd}
+  .portrait img{position:absolute;max-width:none;height:auto;aspect-ratio:auto}
+  .tanaka{width:129%;left:-1%;top:-1%}
+  .kobatake{width:123%;left:0;top:-7%}
+  .ogi{width:144%;left:-18%;top:-8%}
+  .aiba{width:148%;left:-24%;top:-1%}
+  h3{font-size:clamp(18px,1.45vw,26px);letter-spacing:.04em;line-height:1.5}
+  h3 span{font-size:12px;margin-left:5px}
+  small{display:block;font-size:12px;font-weight:600;color:#57575d;margin-top:4px}
+  blockquote:before{display:block;content:"“";color:var(--red);font:bold 66px/.65 Georgia;height:30px}
+  strong{display:block;font-size:clamp(18px,1.42vw,25px);line-height:1.65;line-break:strict;text-wrap:balance}
+  #voices p{font-size:clamp(15px,1.08vw,19px);line-height:1.85;margin-top:12px;color:#37373c;text-wrap:pretty}
+  @container (max-width:1040px){
+    article{display:flex;flex-direction:column;align-items:stretch;gap:20px}
+    .profile{display:flex;text-align:left;align-items:center;gap:18px}
+    .portrait{width:38%;max-width:138px;margin:0;flex-shrink:0}
+    blockquote:before{float:left;margin:5px 10px 0 0;height:24px;font-size:52px}
+  }
+  @media(max-width:790px){
+    .voices-grid{grid-template-columns:1fr;gap:18px}
+    article{padding:22px}
+    h3{font-size:20px}
+    small{font-size:11px}
+  }
+</style>

@@ -21,10 +21,7 @@ const nav=[['Play','戦術体験'],['Programs','オンライン勉強会'],['Voi
 import social from '../social.json'
 const {shorts,post,notes}=social
 const posted=new Date(Number(BigInt(post.id)>>22n)+1288834974657).toLocaleDateString('ja-JP',{dateStyle:'long',timeZone:'Asia/Tokyo'})
-const voices=[
- ['tanaka','田中 大智','ジュニア年代指導者','他チームの指導者と話すことで、自分の練習メニューを見直すきっかけになりました。翌週のトレーニングからすぐ試せる学びがあります。'],
- ['kobatake','小畠 俊介','女子フットサル指導者','指導で悩んだときに相談できる場所があるのは心強いです。選手への声かけやチームづくりを、前より具体的に考えられるようになりました。']
-]
+import Voices from '../Voices.astro'
 const steps=[['プレーを観る','同じ失点シーンでも、ボールに寄せた選手と逆サイドの選手、あなたはどちらに注目しますか？'],['指導者同士で話す','「どの瞬間を見た？」「なぜそこで寄せる？」。年代や競技が異なるコーチと判断の理由を聞き合います。'],['練習に持ち帰る','選手への問いかけや練習のルールを一つ決めて、次の練習で試します。実践後の悩みも仲間に相談できます。']]
 ---
 <!doctype html>
@@ -93,10 +90,7 @@ const steps=[['プレーを観る','同じ失点シーンでも、ボールに�
 <details><summary>オンライン勉強会の資料を見る</summary>
 <div class="pair">{[1,2].map(i=><a href={'./assets/coach-style-study-'+i+'.webp'} target="_blank" rel="noopener"><img loading="lazy" src={'./assets/coach-style-study-'+i+'.webp'} alt={i===1?'数的不均衡の指導法':'2対1・3対2における攻守のキーファクター'}/></a>)}</div></details>
 </section>
-<section class="pad light" id="voices">
-<h2>Voices<small>参加者の声</small></h2>
-<div class="pair">{voices.map(([file,name,role,quote])=><blockquote><p>{quote}</p><div><img loading="lazy" width="64" height="64" src={'./assets/'+file+'-portrait.jpg'} alt=""/><div><small>{role}</small>{name}</div></div></blockquote>)}</div>
-</section>
+<Voices/>
 <Playbook line={line}/>
 <Founder/>
 <section class="pad" id="flow">
