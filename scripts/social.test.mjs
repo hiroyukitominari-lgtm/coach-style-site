@@ -55,3 +55,25 @@ test('note keeps the matching cover, never a profile image or unrelated host',()
   const notes=latestNotes('<rss>'+item('na',11,'assets.st-note.com.example.org')+item('nb',12,'assets.st-note.com')+'</rss>')
   assert.deepEqual(notes.map(n=>n.thumbnail),['https://assets.st-note.com/nb.png?w=800&q=90',''])
 })
+
+test('separate sources retry temporary failures and preserve unrelated cards',()=>{
+  const cwd=mkdtempSync(join(tmpdir(),'cs-sources-'))
+  mkdirSync(join(cwd,'src'))
+  const file=join(cwd,'src/social.json')
+  const data={post:{id:'1000000000000000000',text:'saved'},shorts:[['aaaaaaaaaaa','A'],['bbbbbbbbbbb','B']],notes:[{title:'unchanged'}]}
+  writeFileSync(file,JSON.stringify(data,null,2)+'\n')
+  const run=(mock,...args)=>{
+    writeFileSync(join(cwd,'mock.mjs'),mock)
+    return spawnSync(process.execPath,['--import','./mock.mjs',join(process.cwd(),'scripts/sync.mjs'),...args],{cwd}).status
+  }
+  const feed=entry('ccccccccccc',12)+entry('aaaaaaaaaaa',11)
+  const mock="let calls=0;globalThis.fetch=async url=>{if(!url.startsWith('https://www.youtube.com/'))process.exit(2);return ++calls<3?{ok:false,status:503}:{ok:true,text:async()=>"+JSON.stringify(feed)+"}}"
+  assert.equal(run(mock,'--shorts-only'),0)
+  data.shorts=latest(feed)
+  assert.deepEqual(JSON.parse(readFileSync(file)),data)
+  assert.equal(run('globalThis.fetch=async()=>{throw Error("offline")}','--shorts-only'),1)
+  assert.deepEqual(JSON.parse(readFileSync(file)),data)
+  const text='本文 $HOME "quoted"'
+  assert.equal(run('globalThis.fetch=()=>process.exit(2)','--x-only','https://x.com/coachstyle_jp/status/2000000000000000000',text),0)
+  assert.deepEqual(JSON.parse(readFileSync(file)),{...data,post:{text,id:'2000000000000000000'}})
+})

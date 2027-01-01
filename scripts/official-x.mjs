@@ -31,6 +31,6 @@ if(import.meta.url===pathToFileURL(process.argv[1]).href){
   delete process.env.X_BEARER_TOKEN
   if(data){
     console.log('Official post:',data[0])
-    execFileSync(process.execPath,['scripts/sync.mjs',...data],{stdio:'inherit'})
+    execFileSync(process.execPath,['scripts/sync.mjs','--x-only',...data],{stdio:'inherit'})
   }else console.log('No newer official post')
 }
