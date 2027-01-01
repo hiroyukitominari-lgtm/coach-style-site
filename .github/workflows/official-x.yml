@@ -1,4 +1,4 @@
-name: Official X
+name: Official X and Shorts
 on:
   workflow_dispatch:
   schedule:
@@ -17,12 +17,19 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+      - name: Refresh Shorts independently
+        id: shorts
+        continue-on-error: true
+        run: node scripts/sync.mjs --shorts-only
       - name: Select newest original post
+        id: official
+        continue-on-error: true
         env:
           X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}
         run: |
           if [ -z "$X_BEARER_TOKEN" ]; then
             echo "::warning::X_BEARER_TOKEN is not configured. Keeping last verified post."
+            echo "X API未設定。公式Xの確認はChromeの定期同期が担当します。" >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
           node scripts/official-x.mjs
@@ -35,5 +42,10 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add src/social.json
-          git commit -m 'Refresh COACH STYLE official X post' -- src/social.json
+          git commit -m 'Refresh COACH STYLE social feed' -- src/social.json
           git push origin HEAD:main
+      - name: Report any failed source after publishing verified changes
+        if: steps.shorts.outcome == 'failure' || steps.official.outcome == 'failure'
+        run: |
+          echo "::error::Shorts=${{ steps.shorts.outcome }}, X=${{ steps.official.outcome }}. Failed sources kept their saved data."
+          exit 1
