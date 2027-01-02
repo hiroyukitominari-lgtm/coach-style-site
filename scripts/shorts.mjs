@@ -14,7 +14,7 @@ export function latest(xml){
   return items.sort((a,b)=>b.time-a.time).slice(0,2).map(({id,title})=>[id,title])
 }
 export async function fetchShorts(){
-  const res=await fetch('https://www.youtube.com/feeds/videos.xml?channel_id='+channel,{signal:AbortSignal.timeout(6500)})
+  const res=await fetch('https://www.youtube.com/feeds/videos.xml?channel_id='+channel,{signal:AbortSignal.timeout(6500),headers:{'User-Agent':'Mozilla/5.0 (compatible; coach-style-site/1.0)','Accept':'application/atom+xml, application/xml;q=0.9, */*;q=0.8'}})
   if(!res.ok)throw Error('YouTube '+res.status)
   return latest(await res.text())
 }
