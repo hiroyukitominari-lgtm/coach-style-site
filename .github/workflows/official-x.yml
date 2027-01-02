@@ -20,6 +20,8 @@ jobs:
       - name: Refresh Shorts independently
         id: shorts
         continue-on-error: true
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
         run: node scripts/sync.mjs --shorts-only
       - name: Select newest original post
         id: official
