@@ -16,7 +16,7 @@ if(url){
   if(BigInt(id)>BigInt(data.post.id))data.post={id,text:text.trim()}
 }
 if(mode!=='--x-only'){
-  for(let attempt=1;attempt<=3;attempt++){
+  for(let attempt=1;attempt<=5;attempt++){
     try{
       const clips=await fetchShorts()
       if(clips.length<data.shorts.length || new Set(clips.map(([id])=>id)).size!==clips.length)
@@ -24,7 +24,7 @@ if(mode!=='--x-only'){
       data.shorts=clips
       break
     }catch(e){
-      if(attempt<3){await pause(500*attempt);continue}
+      if(attempt<5){await pause(Math.min(2000*2**(attempt-1),20000));continue}
       console.warn('Keeping saved Shorts:',e.message)
       if(mode==='--shorts-only')process.exitCode=1
     }
